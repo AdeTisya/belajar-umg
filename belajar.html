@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaLearn - Platform Pembelajaran Java Interaktif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo p {
+            color: #dbeafe;
+            font-size: 0.875rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 100%;
+        }
+
+        .sidebar-content {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1rem;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-btn.active {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .nav-btn:not(.active):hover {
+            background-color: #f3f4f6;
+        }
+
+        .nav-btn i {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .materi-list {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .materi-list h3 {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .materi-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .materi-item {
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            transition: all 0.2s;
+            background: none;
+            border: none;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .materi-item.active {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+
+        .materi-item:not(.active):hover {
+            background-color: #f9fafb;
+        }
+
+        /* Main Content */
+        .content-area {
+            flex: 1;
+        }
+
+        /* Materi Card */
+        .materi-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .materi-header {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+        }
+
+        .materi-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .materi-body {
+            padding: 1.5rem;
+        }
+
+        .materi-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .materi-content h3 {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .materi-content p {
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .materi-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .materi-content li {
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+
+        .materi-content pre {
+            background-color: #f9fafb;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin: 0.25rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+
+        .code-section {
+            margin-top: 1.5rem;
+        }
+
+        .code-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+
+        .code-section h3 i {
+            color: #2563eb;
+        }
+
+        .code-block {
+            background-color: #111827;
+            color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            white-space: pre;
+        }
+
+        /* Quiz Styles */
+        .quiz-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+        }
+
+        .quiz-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .quiz-header p {
+            color: #c7d2fe;
+            margin-top: 0.25rem;
+        }
+
+        .quiz-body {
+            padding: 1.5rem;
+        }
+
+        .quiz-instructions {
+            background-color: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-instructions p {
+            color: #1e40af;
+        }
+
+        .question {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .question:hover {
+            border-color: #93c5fd;
+        }
+
+        .question h3 {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: #93c5fd;
+            background-color: #f9fafb;
+        }
+
+        .option.selected {
+            border-color: #3b82f6;
+            background-color: #dbeafe;
+        }
+
+        .option input {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.75rem;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .results {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-icon {
+            display: inline-block;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .results-icon i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .results h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 1rem 0;
+        }
+
+        .results p {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+
+        .feedback {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .feedback.perfect {
+            color: #059669;
+        }
+
+        .feedback.good {
+            color: #2563eb;
+        }
+
+        .feedback.needs-improvement {
+            color: #ea580c;
+        }
+
+        .question-result {
+            border: 2px solid;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-result.correct {
+            border-color: #86efac;
+            background-color: #f0fdf4;
+        }
+
+        .question-result.incorrect {
+            border-color: #fca5a5;
+            background-color: #fef2f2;
+        }
+
+        .question-result-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-result-header i {
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .question-result.correct .question-result-header i {
+            color: #059669;
+        }
+
+        .question-result.incorrect .question-result-header i {
+            color: #b91c1c;
+        }
+
+        .question-result h4 {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .answer-details {
+            margin-left: 2rem;
+        }
+
+        .user-answer, .correct-answer {
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .user-answer {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .question-result.incorrect .user-answer {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .correct-answer {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .retry-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .retry-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f2937;
+            color: white;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .footer-content p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-content .small {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .footer-divider {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive */
+        @media (min-width: 1024px) {
+            .main-content {
+                flex-direction: row;
+            }
+
+            .sidebar {
+                width: 16rem;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .sidebar.open {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <div>
+                        <h1>JavaLearn</h1>
+                        <p>Platform Pembelajaran Java Interaktif</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-content">
+                    <nav class="nav-buttons">
+                        <button class="nav-btn active" data-tab="materi">
+                            <i class="fas fa-book"></i>
+                            <span>Materi</span>
+                        </button>
+                        <button class="nav-btn" data-tab="latihan">
+                            <i class="fas fa-trophy"></i>
+                            <span>Latihan Soal</span>
+                        </button>
+                    </nav>
+
+                    <div class="materi-list">
+                        <h3>Daftar Materi</h3>
+                        <div class="materi-items">
+                            <button class="materi-item active" data-materi="flowchart">Flowchart</button>
+                            <button class="materi-item" data-materi="pseudocode">Pseudocode</button>
+                            <button class="materi-item" data-materi="if">Percabangan IF</button>
+                            <button class="materi-item" data-materi="for">Perulangan FOR</button>
+                            <button class="materi-item" data-materi="while">Perulangan WHILE</button>
+                            <button class="materi-item" data-materi="dowhile">Perulangan DO-WHILE</button>
+                            <button class="materi-item" data-materi="pattern">Pattern & Algoritma</button>
+                            <button class="materi-item" data-materi="variable">Variabel & Konstanta</button>
+                            <button class="materi-item" data-materi="ifswitch">IF vs Switch Case</button>
+                            <button class="materi-item" data-materi="loops">Perbandingan Perulangan</button>
+                            <button class="materi-item" data-materi="patternadvanced">Pattern Lanjutan</button>
+                            <button class="materi-item" data-materi="flowchart2">Implementasi Flowchart</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Materi Section -->
+                <section id="materiSection" class="materi-section">
+                    <div class="materi-card">
+                        <div class="materi-header">
+                            <h2>Flowchart</h2>
+                        </div>
+                        <div class="materi-body">
+                            <div class="materi-content">
+                                <p>Flowchart adalah diagram visual yang menggambarkan alur logika program menggunakan simbol-simbol standar.</p>
+                                
+                                <h3>Simbol-Simbol Flowchart:</h3>
+                                <ul>
+                                    <li>🔵 <strong>Oval/Terminal</strong> - Menandai awal atau akhir program</li>
+                                    <li>📦 <strong>Rectangle/Proses</strong> - Menunjukkan proses atau operasi</li>
+                                    <li>💎 <strong>Diamond/Keputusan</strong> - Mewakili kondisi atau percabangan</li>
+                                    <li>📄 <strong>Parallelogram/Input-Output</strong> - Input dari user atau output ke layar</li>
+                                    <li>➡️ <strong>Arrow/Panah</strong> - Menunjukkan arah alur program</li>
+                                </ul>
+                                
+                                <h3>Contoh Flowchart - Cek Bilangan Positif:</h3>
+                                <pre>
+[START]
+   ↓
+[Input: angka]
+   ↓
+&lt;angka > 0?>
+   ↙     ↘
+[Ya]    [Tidak]
+   ↓         ↓
+[Print:    [Print:
+Positif]   Tidak Positif]
+   ↓         ↓
+[END] ←────┘
+                                </pre>
+                                
+                                <h3>Kegunaan Flowchart:</h3>
+                                <ul>
+                                    <li>Memvisualisasikan logika program sebelum coding</li>
+                                    <li>Memudahkan debugging dan pemahaman alur</li>
+                                    <li>Dokumentasi yang mudah dipahami</li>
+                                    <li>Komunikasi antar programmer</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-section">
+                                <h3>
+                                    <i class="fas fa-code"></i>
+                                    Contoh Kode Java
+                                </h3>
+                                <div class="code-block">
+                                    <pre>// Program dari flowchart di atas
+import java.util.Scanner;
+
+public class CekPositif {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        // Input
+        System.out.print("Masukkan angka: ");
+        int angka = input.nextInt();
+        
+        // Decision (Diamond)
+        if (angka > 0) {
+            System.out.println("Angka positif");
+        } else {
+            System.out.println("Angka tidak positif");
+        }
+    }
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz Section -->
+                <section id="quizSection" class="quiz-section" style="display: none;">
+                    <div class="quiz-card">
+                        <div class="quiz-header">
+                            <h2>
+                                <i class="fas fa-trophy"></i>
+                                Latihan Soal
+                            </h2>
+                            <p>Uji pemahaman Anda tentang Java, Flowchart, dan Pseudocode</p>
+                        </div>
+                        <div class="quiz-body">
+                            <div class="quiz-instructions">
+                                <p><strong>Petunjuk:</strong> Pilih jawaban yang paling tepat untuk setiap pertanyaan. Setelah selesai, klik tombol Submit Jawaban untuk melihat hasil.</p>
+                            </div>
+
+                            <div class="questions-container">
+                                <div class="question">
+                                    <h3>1. Apa perbedaan utama antara WHILE dan DO-WHILE?</h3>
+                                    <div class="options">
+                                        <label class="option">
+                                            <input type="radio" name="question1" value="0">
+                                            <span>WHILE lebih cepat dari DO-WHILE</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question1" value="1">
+                                            <span>DO-WHILE pasti dijalankan minimal 1 kali, WHILE bisa 0 kali</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question1" value="2">
+                                            <span>WHILE hanya untuk angka, DO-WHILE untuk string</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question1" value="3">
+                                            <span>Tidak ada perbedaan</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="question">
+                                    <h3>2. Kapan sebaiknya menggunakan FOR loop?</h3>
+                                    <div class="options">
+                                        <label class="option">
+                                            <input type="radio" name="question2" value="0">
+                                            <span>Ketika tidak tahu berapa kali akan mengulang</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question2" value="1">
+                                            <span>Ketika ingin membuat menu</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question2" value="2">
+                                            <span>Ketika sudah tahu pasti jumlah iterasi</span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="question2" value="3">
+                                            <span>Hanya untuk membuat pattern</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- More questions would go here -->
+                            </div>
+
+                            <button class="submit-btn" id="submitQuiz">Submit Jawaban</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-code"></i>
+                    <h3>JavaLearn</h3>
+                </div>
+                <p>Platform Pembelajaran Java Interaktif</p>
+                <p class="small">Belajar Java dengan mudah melalui materi lengkap dan latihan soal</p>
+                <div class="footer-divider">
+                    <p class="small">© 2025 JavaLearn. Semua materi disusun untuk tujuan pembelajaran.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data materi
+        const materiData = {
+            flowchart: {
+                title: 'Flowchart',
+                content: `Flowchart adalah diagram visual yang menggambarkan alur logika program menggunakan simbol-simbol standar.
+
+**Simbol-Simbol Flowchart:**
+
+🔵 **Oval/Terminal** - Menandai awal atau akhir program
+📦 **Rectangle/Proses** - Menunjukkan proses atau operasi
+💎 **Diamond/Keputusan** - Mewakili kondisi atau percabangan
+📄 **Parallelogram/Input-Output** - Input dari user atau output ke layar
+➡️ **Arrow/Panah** - Menunjukkan arah alur program
+
+**Contoh Flowchart - Cek Bilangan Positif:**
+
+[START]
+   ↓
+[Input: angka]
+   ↓
+<angka > 0?>
+   ↙     ↘
+[Ya]    [Tidak]
+   ↓         ↓
+[Print:    [Print:
+Positif]   Tidak Positif]
+   ↓         ↓
+[END] ←────┘
+
+**Kegunaan Flowchart:**
+• Memvisualisasikan logika program sebelum coding
+• Memudahkan debugging dan pemahaman alur
+• Dokumentasi yang mudah dipahami
+• Komunikasi antar programmer`,
+                code: `// Program dari flowchart di atas
+import java.util.Scanner;
+
+public class CekPositif {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        // Input
+        System.out.print("Masukkan angka: ");
+        int angka = input.nextInt();
+        
+        // Decision (Diamond)
+        if (angka > 0) {
+            System.out.println("Angka positif");
+        } else {
+            System.out.println("Angka tidak positif");
+        }
+    }
+}`
+            },
+            pseudocode: {
+                title: 'Pseudocode',
+                content: `Pseudocode adalah cara menulis algoritma menggunakan bahasa natural yang terstruktur, bukan bahasa pemrograman spesifik.
+
+**Karakteristik Pseudocode:**
+• Menggunakan bahasa Indonesia/Inggris yang mudah dipahami
+• Tidak terikat pada syntax bahasa pemrograman tertentu
+• Fokus pada logika, bukan detail implementasi
+• Menggunakan struktur yang jelas (indentasi)
+
+**Kata Kunci Umum dalam Pseudocode:**
+• START/MULAI dan END/SELESAI - Batas algoritma
+• INPUT/MASUKKAN - Menerima input
+• OUTPUT/TAMPILKAN - Menampilkan hasil
+• IF/JIKA, THEN/MAKA, ELSE/SELAIN ITU
+• WHILE/SELAMA, FOR/UNTUK
+• SET/TETAPKAN - Inisialisasi variabel
+
+**Contoh Pseudocode - Hitung Luas Persegi Panjang:**
+
+MULAI
+   MASUKKAN panjang
+   MASUKKAN lebar
+   TETAPKAN luas = panjang * lebar
+   TAMPILKAN luas
+SELESAI
+
+**Contoh dengan Percabangan:**
+
+MULAI
+   MASUKKAN nilai
+   JIKA nilai >= 75 MAKA
+      TAMPILKAN "Lulus"
+   SELAIN ITU
+      TAMPILKAN "Tidak Lulus"
+   AKHIR JIKA
+SELESAI`,
+                code: `// Implementasi pseudocode ke Java
+import java.util.Scanner;
+
+public class HitungLuas {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        // MASUKKAN panjang
+        System.out.print("Masukkan panjang: ");
+        double panjang = input.nextDouble();
+        
+        // MASUKKAN lebar
+        System.out.print("Masukkan lebar: ");
+        double lebar = input.nextDouble();
+        
+        // TETAPKAN luas = panjang * lebar
+        double luas = panjang * lebar;
+        
+        // TAMPILKAN luas
+        System.out.println("Luas: " + luas);
+    }
+}`
+            },
+            if: {
+                title: 'Percabangan IF',
+                content: `Percabangan IF digunakan untuk membuat keputusan dalam program berdasarkan kondisi tertentu.
+
+**Jenis-Jenis IF:**
+
+**1. IF Tunggal:**
+if (kondisi) {
+    // kode jika kondisi benar
+}
+
+**2. IF-ELSE:**
+if (kondisi) {
+    // kode jika kondisi benar
+} else {
+    // kode jika kondisi salah
+}
+
+**3. IF-ELSE IF-ELSE:**
+if (kondisi1) {
+    // kode jika kondisi1 benar
+} else if (kondisi2) {
+    // kode jika kondisi2 benar
+} else {
+    // kode jika semua kondisi salah
+}
+
+**4. IF Bersarang (Nested IF):**
+if (kondisi1) {
+    if (kondisi2) {
+        // kode jika kedua kondisi benar
+    }
+}
+
+**Operator Perbandingan:**
+== (sama dengan)
+!= (tidak sama dengan)
+> (lebih besar)
+< (lebih kecil)
+>= (lebih besar sama dengan)
+<= (lebih kecil sama dengan)
+
+**Operator Logika:**
+&& (AND - dan)
+|| (OR - atau)
+! (NOT - tidak)`,
+                code: `public class ContohIF {
+    public static void main(String[] args) {
+        int nilai = 85;
+        
+        // IF tunggal
+        if (nilai >= 75) {
+            System.out.println("Selamat, Anda lulus!");
+        }
+        
+        // IF-ELSE
+        if (nilai >= 75) {
+            System.out.println("LULUS");
+        } else {
+            System.out.println("TIDAK LULUS");
+        }
+        
+        // IF-ELSE IF-ELSE
+        if (nilai >= 90) {
+            System.out.println("Grade: A");
+        } else if (nilai >= 80) {
+            System.out.println("Grade: B");
+        } else if (nilai >= 70) {
+            System.out.println("Grade: C");
+        } else {
+            System.out.println("Grade: D");
+        }
+        
+        // IF dengan operator logika
+        int umur = 20;
+        boolean punyaKTP = true;
+        
+        if (umur >= 17 && punyaKTP) {
+            System.out.println("Boleh memilih");
+        }
+    }
+}`
+            },
+            for: {
+                title: 'Perulangan FOR',
+                content: `Perulangan FOR digunakan ketika kita sudah tahu pasti berapa kali perulangan akan dilakukan.
+
+**Struktur FOR Loop:**
+for (inisialisasi; kondisi; increment/decrement) {
+    // kode yang diulang
+}
+
+**Bagian-Bagian FOR:**
+1. **Inisialisasi** - Nilai awal counter (dijalankan sekali di awal)
+2. **Kondisi** - Syarat perulangan berlanjut (dicek setiap iterasi)
+3. **Increment/Decrement** - Perubahan nilai counter setiap iterasi
+
+**Contoh Penggunaan:**
+
+**1. FOR Naik:**
+for (int i = 1; i <= 5; i++)
+// Output: 1, 2, 3, 4, 5
+
+**2. FOR Turun:**
+for (int i = 5; i >= 1; i--)
+// Output: 5, 4, 3, 2, 1
+
+**3. FOR dengan Step Tertentu:**
+for (int i = 0; i <= 10; i += 2)
+// Output: 0, 2, 4, 6, 8, 10
+
+**4. FOR Bersarang (Nested FOR):**
+Digunakan untuk membuat pola atau matrix.
+
+**Kapan Menggunakan FOR:**
+✓ Jumlah iterasi sudah diketahui
+✓ Membuat pola atau pattern
+✓ Iterasi array dengan index
+✓ Operasi matematika berulang`,
+                code: `public class ContohFOR {
+    public static void main(String[] args) {
+        // FOR dasar
+        System.out.println("Angka 1-5:");
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+        
+        // FOR turun
+        System.out.println("\\nCountdown:");
+        for (int i = 5; i >= 1; i--) {
+            System.out.println(i);
+        }
+        
+        // FOR dengan step 2
+        System.out.println("\\nBilangan genap 0-10:");
+        for (int i = 0; i <= 10; i += 2) {
+            System.out.println(i);
+        }
+        
+        // Nested FOR - Pola bintang
+        System.out.println("\\nPola bintang:");
+        for (int i = 1; i <= 5; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}`
+            },
+            while: {
+                title: 'Perulangan WHILE',
+                content: `Perulangan WHILE digunakan ketika kita tidak tahu pasti berapa kali perulangan akan dilakukan. Kondisi dicek SEBELUM masuk ke dalam loop.
+
+**Struktur WHILE Loop:**
+while (kondisi) {
+    // kode yang diulang
+    // jangan lupa update kondisi!
+}
+
+**Karakteristik WHILE:**
+• Kondisi dicek di AWAL sebelum eksekusi
+• Jika kondisi false sejak awal, loop tidak akan dijalankan sama sekali
+• Cocok untuk perulangan berbasis kondisi dinamis
+• Harus ada mekanisme untuk mengubah kondisi (hindari infinite loop)
+
+**Perbedaan WHILE vs FOR:**
+
+FOR: Sudah tahu jumlah iterasi
+WHILE: Tidak pasti jumlah iterasi
+
+**Contoh Kasus WHILE:**
+• Input validasi (sampai user input benar)
+• Game loop (sampai game over)
+• Menu program (sampai user pilih keluar)
+• Baca file (sampai akhir file)
+
+**HATI-HATI:**
+Pastikan kondisi akan menjadi false, atau akan terjadi infinite loop!`,
+                code: `import java.util.Scanner;
+
+public class ContohWHILE {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        // WHILE dasar - hitung mundur
+        int i = 5;
+        while (i >= 1) {
+            System.out.println(i);
+            i--;  // Penting! Update kondisi
+        }
+        
+        // WHILE untuk validasi input
+        int angka;
+        System.out.println("\\nMasukkan angka 1-10:");
+        angka = input.nextInt();
+        
+        while (angka < 1 || angka > 10) {
+            System.out.println("Input salah! Coba lagi:");
+            angka = input.nextInt();
+        }
+        System.out.println("Terima kasih!");
+        
+        // WHILE untuk menu
+        int pilihan = 0;
+        while (pilihan != 3) {
+            System.out.println("\\n1. Opsi 1");
+            System.out.println("2. Opsi 2");
+            System.out.println("3. Keluar");
+            System.out.print("Pilih: ");
+            pilihan = input.nextInt();
+            
+            if (pilihan == 1) {
+                System.out.println("Anda pilih 1");
+            } else if (pilihan == 2) {
+                System.out.println("Anda pilih 2");
+            }
+        }
+    }
+}`
+            },
+            dowhile: {
+                title: 'Perulangan DO-WHILE',
+                content: `Perulangan DO-WHILE mirip dengan WHILE, tetapi kondisi dicek SETELAH kode dijalankan. Artinya, loop akan berjalan MINIMAL 1 KALI.
+
+**Struktur DO-WHILE Loop:**
+do {
+    // kode yang diulang
+    // jangan lupa update kondisi!
+} while (kondisi);
+
+**Karakteristik DO-WHILE:**
+• Kondisi dicek di AKHIR setelah eksekusi
+• Loop PASTI dijalankan minimal 1 kali
+• Cocok untuk menu atau input yang harus tampil dulu
+• Sangat berguna untuk validasi input
+
+**Perbandingan WHILE vs DO-WHILE:**
+
+WHILE: Cek kondisi dulu baru jalankan
+DO-WHILE: Jalankan dulu baru cek kondisi
+
+**Kapan Menggunakan DO-WHILE:**
+✓ Menu program (menu harus tampil minimal sekali)
+✓ Validasi input (input harus diminta minimal sekali)
+✓ Konfirmasi user (pertanyaan harus muncul minimal sekali)
+✓ Game loop awal (game harus jalan minimal sekali)`,
+                code: `import java.util.Scanner;
+
+public class ContohDOWHILE {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        
+        // DO-WHILE dasar
+        int i = 1;
+        do {
+            System.out.println("Iterasi ke-" + i);
+            i++;
+        } while (i <= 5);
+        
+        // DO-WHILE untuk menu
+        int pilihan;
+        do {
+            System.out.println("\\n=== MENU ===");
+            System.out.println("1. Tambah");
+            System.out.println("2. Kurang");
+            System.out.println("3. Kali");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih (1-4): ");
+            pilihan = input.nextInt();
+            
+            if (pilihan == 1) {
+                System.out.println("Fitur Tambah");
+            } else if (pilihan == 2) {
+                System.out.println("Fitur Kurang");
+            } else if (pilihan == 3) {
+                System.out.println("Fitur Kali");
+            } else if (pilihan == 4) {
+                System.out.println("Keluar...");
+            } else {
+                System.out.println("Pilihan tidak valid!");
+            }
+        } while (pilihan != 4);
+        
+        // DO-WHILE untuk validasi
+        String jawaban;
+        do {
+            System.out.print("\\nLanjutkan? (ya/tidak): ");
+            jawaban = input.next();
+        } while (!jawaban.equals("ya") && !jawaban.equals("tidak"));
+        
+        System.out.println("Anda pilih: " + jawaban);
+    }
+}`
+            },
+            pattern: {
+                title: 'Pattern & Algoritma',
+                content: `Pattern programming adalah latihan penting untuk memahami logika nested loop dan algoritma.
+
+**Tips Membuat Pattern:**
+1. Identifikasi jumlah baris (outer loop)
+2. Identifikasi pola di setiap baris (inner loop)
+3. Hitung rumus untuk spasi dan karakter
+4. Implementasikan dengan nested loop
+
+**Pattern Dasar:**
+
+**1. Segitiga Siku-Siku:**
+*
+**
+***
+****
+*****
+
+**2. Segitiga Terbalik:**
+*****
+****
+***
+**
+*
+
+**3. Piramida:**
+    *
+   ***
+  *****
+ *******
+*********
+
+**4. Belah Ketupat:**
+    *
+   ***
+  *****
+   ***
+    *
+
+**Rumus Pattern Piramida:**
+• Baris ke-i (dari 1 hingga n)
+• Spasi = n - i
+• Bintang = 2 * i - 1
+
+**Algoritma Umum:**
+UNTUK setiap baris i dari 1 hingga n:
+   UNTUK setiap spasi: cetak spasi
+   UNTUK setiap bintang: cetak bintang
+   Pindah ke baris baru`,
+                code: `public class PolaBintang {
+    public static void main(String[] args) {
+        int n = 5;
+        
+        // 1. Segitiga siku-siku
+        System.out.println("Segitiga Siku-Siku:");
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+        
+        // 2. Segitiga terbalik
+        System.out.println("\\nSegitiga Terbalik:");
+        for (int i = n; i >= 1; i--) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+        
+        // 3. Piramida
+        System.out.println("\\nPiramida:");
+        for (int i = 1; i <= n; i++) {
+            // Cetak spasi
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            // Cetak bintang
+            for (int k = 1; k <= 2 * i - 1; k++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        
+        // 4. Pola angka
+        System.out.println("\\nPola Angka:");
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print(j + " ");
+            }
+            System.out.println();
+        }
+    }
+}`
+            },
+            variable: {
+                title: 'Variabel & Konstanta',
+                content: `**Perbedaan Variabel dan Konstanta:**
+
+**Variabel:**
+• Dapat menyimpan data yang nilainya dapat berubah selama program dijalankan
+• Kita bisa memberikan nilai baru di variabel yang sama kapan pun diperlukan
+• Cocok untuk data yang berubah seperti input dari pengguna atau hasil perhitungan
+
+**Konstanta:**
+• Dapat menyimpan data yang nilainya tetap (tidak dapat diubah) setelah diberi nilai pertama kali
+• Digunakan untuk nilai yang tetap seperti pi, jumlah hari dalam seminggu
+• Di Java menggunakan kata kunci 'final'
+
+**Kapan Menggunakan:**
+✓ Variabel: Untuk data yang berubah-ubah
+✓ Konstanta: Untuk nilai tetap yang tidak berubah
+
+**Contoh Implementasi:`,
+                code: `public class VarKons {
+    public static void main(String[] args) {
+        
+        // Contoh variabel
+        int umur = 18; 
+        System.out.println("Umur awal: " + umur);
+        umur = 20;
+        System.out.println("Umur setelah diubah: " + umur);
+
+        // Contoh konstanta
+        final double PHI = 3.14159;         
+        System.out.println("Nilai konstanta PHI: " + PHI);
+
+    }
+}`
+            },
+            ifswitch: {
+                title: 'IF vs Switch Case',
+                content: `**Perbedaan IF dan Switch Case:**
+
+**IF Statement:**
+• Digunakan ketika kondisi yang diuji bersifat logika kompleks
+• Melibatkan operator perbandingan (>, <, ==, !=) atau logika (&&, ||)
+• Lebih fleksibel, karena bisa memeriksa berbagai jenis kondisi yang rumit
+
+**Switch Case:**
+• Digunakan ketika nilai yang diuji hanya dibandingkan dengan nilai tetap (konstanta)
+• Hanya memeriksa kesamaan nilai tunggal seperti int, char, String
+• Lebih terbatas, tetapi lebih efisien untuk banyak kondisi sederhana
+
+**Kapan Menggunakan:**
+✓ IF: Untuk kondisi kompleks dengan operator perbandingan/logika
+✓ Switch: Untuk memeriksa kesamaan nilai dengan banyak kemungkinan
+
+**Contoh Implementasi:`,
+                code: `// Contoh IF
+public class If {
+    public static void main(String[] args) {
+        int angka = 5;
+
+        if (angka > 0) {
+            System.out.println("Angka positif");
+        } else if (angka < 0) {
+            System.out.println("Angka negatif");
+        } else {
+            System.out.println("Angka nol");
+        }
+    }
+}
+
+// Contoh Switch
+public class Switch {
+    public static void main(String[] args) {
+        int angka = 0;
+
+        switch (angka) {
+            case 1:
+                System.out.println("Angka satu");
+                break;
+            case 2:
+                System.out.println("Angka dua");
+                break;
+            case 3:
+                System.out.println("Angka tiga");
+                break;
+            default:
+                System.out.println("Angka tidak dikenal");
+        }
+    }
+}`
+            },
+            loops: {
+                title: 'Perbandingan Perulangan',
+                content: `**Perbedaan FOR, WHILE, dan DO-WHILE:**
+
+**Perulangan FOR:**
+• Jumlah perulangan sudah diketahui sejak awal
+• Terdiri dari tiga bagian: inisialisasi, kondisi, dan increment/decrement dalam satu baris
+• Cocok untuk iterasi dengan jumlah pasti
+
+**Perulangan WHILE:**
+• Kondisi diperiksa di awal sebelum blok kode dijalankan
+• Jika kondisi salah sejak awal, maka blok kode tidak akan dijalankan sama sekali
+• Cocok untuk perulangan yang jumlahnya tidak pasti
+
+**Perulangan DO-WHILE:**
+• Kondisi diperiksa di akhir setelah blok kode dijalankan
+• Blok kode selalu dijalankan minimal satu kali, meskipun kondisi salah
+• Cocok untuk menu atau validasi input
+
+**Kapan Menggunakan:**
+✓ FOR: Jumlah iterasi diketahui
+✓ WHILE: Kondisi kompleks, jumlah iterasi tidak pasti
+✓ DO-WHILE: Minimal harus dijalankan sekali
+
+**Contoh Implementasi:`,
+                code: `// Contoh FOR
+for (int i = 1; i <= 5; i++) {
+    System.out.println("Perulangan ke-" + i);
+}
+
+// Contoh WHILE
+int i = 1;
+while (i <= 5) {
+    System.out.println("Perulangan ke-" + i);
+    i++;
+}
+
+// Contoh DO-WHILE
+int i = 1;
+do {
+    System.out.println("Perulangan ke-" + i);
+    i++;
+} while (i <= 5);`
+            },
+            patternadvanced: {
+                title: 'Pattern Lanjutan',
+                content: `**Pattern Belah Ketupat dengan Simbol Berbeda:**
+
+**Pseudocode:**
+Deklarasi n, i, j, spasi sebagai integer
+n ← 6
+
+// Bagian atas
+UNTUK i = 1 HINGGA n LAKUKAN
+    CETAK (n - i) spasi
+    CETAK (2*i - 1) simbol:
+        jika i ganjil → "+"
+        jika i genap → "*"
+    CETAK baris baru
+SELESAI
+
+// Bagian bawah
+UNTUK i = n-1 TURUN KE 1 LAKUKAN
+    CETAK (n - i) spasi
+    CETAK (2*i - 1) simbol:
+        jika i ganjil → "+"
+        jika i genap → "*"
+    CETAK baris baru
+SELESAI
+
+**Penjelasan:**
+• Pattern ini menghasilkan belah ketupat dengan simbol berbeda untuk baris ganjil dan genap
+• Baris ganjil menggunakan simbol '+'
+• Baris genap menggunakan simbol '*'
+• Menggunakan nested loop untuk mengatur spasi dan simbol
+
+**Contoh Implementasi:`,
+                code: `public class BelahKetupatGanjil {
+    public static void main(String[] args) {
+        int n = 6; 
+
+        // Bagian atas
+        for (int i = 1; i <= n; i++) {
+            // spasi
+            for (int s = n; s > i; s--) {
+                System.out.print(" ");
+            }
+            // simbol
+            for (int j = 1; j <= (2 * i - 1); j++) {
+                if (i % 2 == 1)
+                    System.out.print("+");
+                else
+                    System.out.print("*");
+            }
+            System.out.println();
+        }
+
+        // Bagian bawah
+        for (int i = n - 1; i >= 1; i--) {
+            // spasi
+            for (int s = n; s > i; s--) {
+                System.out.print(" ");
+            }
+    
+            for (int j = 1; j <= (2 * i - 1); j++) {
+                if (i % 2 == 1)
+                    System.out.print("+");
+                else
+                    System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}`
+            },
+            flowchart2: {
+                title: 'Implementasi Flowchart',
+                content: `**Implementasi Flowchart Menghitung IPK:**
+
+**Alur Program:**
+1. Input data mahasiswa (NIM, Nama, Kelas)
+2. Loop untuk input mata kuliah:
+   - Nama mata kuliah
+   - SKS
+   - Nilai (0-100)
+3. Konversi nilai ke grade dan bobot
+4. Hitung hasil (bobot × SKS)
+5. Tanya apakah ingin input lagi
+6. Hitung total SKS dan jumlah hasil
+7. Hitung IPK = jumlah hasil / total SKS
+8. Tampilkan hasil akhir
+
+**Grade dan Bobot:**
+• A (80-100) → Bobot 4
+• B (64-79) → Bobot 3
+• C (48-63) → Bobot 2
+• D (0-47) → Bobot 1
+
+**Contoh Implementasi:`,
+                code: `import java.util.Scanner;
+
+public class HitungIPK {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        int n = 1, total = 0, jumlah = 0;
+        String lagi;
+
+        System.out.print("Input NIM: ");
+        String nim = input.nextLine();
+        System.out.print("Input Nama: ");
+        String nama = input.nextLine();
+        System.out.print("Input Kelas: ");
+        String kelas = input.nextLine();
+
+        do {
+            System.out.print("Input Nama Mata Kuliah: ");
+            String matkul = input.nextLine();
+
+            System.out.print("Input SKS: ");
+            int sks = input.nextInt();
+
+            System.out.print("Input Nilai (0-100): ");
+            int nilai = input.nextInt();
+            input.nextLine(); // clear buffer
+
+            String grade;
+            int bobot;
+
+            if (nilai >= 80) {
+                grade = "A";
+                bobot = 4;
+            } else if (nilai >= 64) {
+                grade = "B";
+                bobot = 3;
+            } else if (nilai >= 48) {
+                grade = "C";
+                bobot = 2;
+            } else {
+                grade = "D";
+                bobot = 1;
+            }
+
+            int hasil = bobot * sks;
+            total += sks;
+            jumlah += hasil;
+
+            System.out.println("\\n--- Data Mata Kuliah ---");
+            System.out.println("Nama: " + nama);
+            System.out.println("Kelas: " + kelas);
+            System.out.println("Mata Kuliah: " + matkul);
+            System.out.println("Grade: " + grade);
+            System.out.println("Bobot × SKS = " + hasil);
+
+            System.out.print("\\nInput lagi? (y/n): ");
+            lagi = input.nextLine();
+
+            n++;
+        } while (lagi.equalsIgnoreCase("y"));
+
+        double ipk = (double) jumlah / total;
+
+        System.out.println("\\nTotal SKS: " + total);
+        System.out.println("Jumlah: " + jumlah);
+        System.out.println("IPK: " + ipk);
+
+        input.close();
+    }
+}`
+            }
+        };
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const materiItems = document.querySelectorAll('.materi-item');
+        const materiSection = document.getElementById('materiSection');
+        const quizSection = document.getElementById('quizSection');
+        const submitQuizBtn = document.getElementById('submitQuiz');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // Tab Navigation
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active tab button
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show corresponding section
+                const tab = btn.getAttribute('data-tab');
+                if (tab === 'materi') {
+                    materiSection.style.display = 'block';
+                    quizSection.style.display = 'none';
+                } else if (tab === 'latihan') {
+                    materiSection.style.display = 'none';
+                    quizSection.style.display = 'block';
+                }
+                
+                // Close mobile menu after selection
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        });
+
+        // Materi Selection
+        materiItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Update active materi item
+                materiItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Load materi content
+                const materiKey = item.getAttribute('data-materi');
+                loadMateri(materiKey);
+                
+                // Close mobile menu after selection
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        });
+
+        // Load Materi Content
+        function loadMateri(materiKey) {
+            const materi = materiData[materiKey];
+            if (!materi) return;
+            
+            const materiHeader = materiSection.querySelector('.materi-header h2');
+            const materiContent = materiSection.querySelector('.materi-content');
+            const codeBlock = materiSection.querySelector('.code-block pre');
+            
+            materiHeader.textContent = materi.title;
+            
+            // Parse and format content
+            let contentHTML = '';
+            const lines = materi.content.split('\n');
+            
+            for (const line of lines) {
+                if (line.startsWith('**') && line.endsWith('**')) {
+                    contentHTML += `<h3>${line.replace(/\*\*/g, '')}</h3>`;
+                } else if (line.startsWith('•')) {
+                    contentHTML += `<li>${line.substring(1).trim()}</li>`;
+                } else if (line.startsWith('✓')) {
+                    contentHTML += `<li class="check">${line.substring(1).trim()}</li>`;
+                } else if (line.trim() === '') {
+                    contentHTML += '<br>';
+                } else if (line.startsWith('[')) {
+                    contentHTML += `<pre>${line}</pre>`;
+                } else {
+                    contentHTML += `<p>${line}</p>`;
+                }
+            }
+            
+            materiContent.innerHTML = contentHTML;
+            codeBlock.textContent = materi.code;
+        }
+
+        // Quiz Functionality
+        submitQuizBtn.addEventListener('click', () => {
+            alert('Fitur kuis akan diimplementasikan dengan JavaScript lebih lanjut');
+        });
+
+        // Initialize with first materi
+        loadMateri('flowchart');
+    </script>
+</body>
+</html>
